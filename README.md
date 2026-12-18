@@ -8,15 +8,15 @@
 
 The **Piloterr BrickLink Scraper API** lets you extract public data from BrickLink as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **BrickLink Product API** — Read one BrickLink catalog item.
-- **BrickLink Search API** — Search the BrickLink catalog.
+- **BrickLink Product API** — BrickLink product API: read one LEGO set, part or minifigure from the BrickLink catalog, with name, year, price and currency.
+- **BrickLink Search API** — BrickLink search API: search the BrickLink catalog of LEGO sets, parts and minifigures, with item numbers, names and prices.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [BrickLink Product API](#bricklink-product-api) | `/v2/bricklink/product` | 100 | Read one BrickLink catalog item. |
-| [BrickLink Search API](#bricklink-search-api) | `/v2/bricklink/search` | 100 | Search the BrickLink catalog. |
+| [BrickLink Product API](#bricklink-product-api) | `/v2/bricklink/product` | 100 | BrickLink product API |
+| [BrickLink Search API](#bricklink-search-api) | `/v2/bricklink/search` | 100 | BrickLink search API |
 
 ## Table of contents
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## BrickLink Product API
 
-Read one BrickLink catalog item.
+BrickLink product API: read one LEGO set, part or minifigure from the BrickLink catalog, with name, year, price and currency.
 
 `GET | POST https://api.piloterr.com/v2/bricklink/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -178,7 +178,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 ## BrickLink Search API
 
-Search the BrickLink catalog.
+BrickLink search API: search the BrickLink catalog of LEGO sets, parts and minifigures, with item numbers, names and prices.
 
 `GET | POST https://api.piloterr.com/v2/bricklink/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
