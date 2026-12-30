@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="BrickLink Scraper API by Piloterr – scrape BrickLink data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bricklink-scraper"><img src="images/banner.png" alt="BrickLink Scraper API by Piloterr – scrape BrickLink data as JSON" width="100%"></a>
 </p>
 
 # BrickLink Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=bricklink-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr BrickLink Scraper API** lets you extract public data from BrickLink as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **BrickLink Product API** — BrickLink product API: read one LEGO set, part or minifigure from the BrickLink catalog, with name, year, price and currency.
-- **BrickLink Search API** — BrickLink search API: search the BrickLink catalog of LEGO sets, parts and minifigures, with item numbers, names and prices.
+- **BrickLink Product API** — Read one LEGO set, part or minifigure from the BrickLink catalog: name, year, dimensions and new and used prices.
+- **BrickLink Search API** — Search the BrickLink catalog for LEGO sets, parts and minifigures: item numbers, new and used price ranges, quantities.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [BrickLink Product API](#bricklink-product-api) | `/v2/bricklink/product` | 100 | BrickLink product API |
-| [BrickLink Search API](#bricklink-search-api) | `/v2/bricklink/search` | 100 | BrickLink search API |
+| [BrickLink Product API](#bricklink-product-api) | `/v2/bricklink/product` | 100 | Read one LEGO set, part or minifigure from the BrickLink catalog |
+| [BrickLink Search API](#bricklink-search-api) | `/v2/bricklink/search` | 100 | Search the BrickLink catalog for LEGO sets, parts and minifigures |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=bricklink-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## BrickLink Product API
 
-BrickLink product API: read one LEGO set, part or minifigure from the BrickLink catalog, with name, year, price and currency.
+Read one LEGO set, part or minifigure from the BrickLink catalog: name, year, dimensions and new and used prices.
 
 `GET | POST https://api.piloterr.com/v2/bricklink/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ BrickLink product API: read one LEGO set, part or minifigure from the BrickLink 
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Catalog URL or an item number such as 75192-1. |
+| `query` | string | ✅ | BrickLink catalog item URL or item number. |
 | `return_page_source` | boolean | — | Return the catalog HTML instead of the parsed item. |
 
 ### Python example
@@ -96,10 +96,16 @@ type BricklinkProduct = {
   dimensions?: string;
   minifigures?: number;
   instructions?: boolean;
+  new_quantity?: number;
   weight_grams?: number;
+  new_max_price?: number;
   new_min_price?: number;
   price_display?: string;
+  used_quantity?: number;
+  used_max_price?: number;
   used_min_price?: number;
+  new_seller_count?: number;
+  used_seller_count?: number;
 };
 
 const params = new URLSearchParams({
@@ -139,7 +145,7 @@ Example response from the API reference, abridged — real values depend on the 
   "year": 2017,
   "image": "https://img.bricklink.com/ItemImage/SN/0/75192-1.png",
   "parts": 7513,
-  "price": 615.79,
+  "price": 625,
   "item_id": 157691,
   "item_no": "75192-1",
   "currency": "EUR",
@@ -147,10 +153,16 @@ Example response from the API reference, abridged — real values depend on the 
   "dimensions": "54 x 45 x 39 cm",
   "minifigures": 8,
   "instructions": true,
+  "new_quantity": 1015,
   "weight_grams": 13150,
-  "new_min_price": 615.79,
-  "price_display": "615,79 €",
-  "used_min_price": 332.52
+  "new_max_price": 4675.1,
+  "new_min_price": 625,
+  "price_display": "625,00 €",
+  "used_quantity": 34,
+  "used_max_price": 1028.52,
+  "used_min_price": 338.17,
+  "new_seller_count": 236,
+  "used_seller_count": 29
 }
 ```
 
@@ -158,27 +170,33 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `name` | string |  |
-| `year` | integer |  |
-| `image` | string |  |
-| `parts` | integer |  |
-| `price` | number |  |
-| `item_id` | integer |  |
-| `item_no` | string |  |
-| `currency` | string |  |
-| `item_type` | string |  |
-| `dimensions` | string |  |
-| `minifigures` | integer |  |
-| `instructions` | boolean |  |
-| `weight_grams` | integer |  |
-| `new_min_price` | number |  |
-| `price_display` | string |  |
-| `used_min_price` | number |  |
+| `url` | string | Catalog page URL. |
+| `name` | string | Item name. |
+| `year` | integer | Year released. |
+| `image` | string | Main image URL. |
+| `parts` | integer | Number of parts, or null. |
+| `price` | integer | Lowest new price, else lowest used price. |
+| `item_id` | integer | BrickLink internal id. |
+| `item_no` | string | BrickLink item number. |
+| `currency` | string | Currency code of the prices. |
+| `item_type` | string | set, part, minifig, book, gear, instruction or box. |
+| `dimensions` | string | Item dimensions, or null. |
+| `minifigures` | integer | Number of minifigures, or null. |
+| `instructions` | boolean | Whether instructions exist, or null. |
+| `new_quantity` | integer | New pieces on sale. |
+| `weight_grams` | integer | Weight in grams. |
+| `new_max_price` | number | Highest new price. |
+| `new_min_price` | integer | Lowest new price. |
+| `price_display` | string | Price with currency sign. |
+| `used_quantity` | integer | Used pieces on sale. |
+| `used_max_price` | number | Highest used price. |
+| `used_min_price` | number | Lowest used price. |
+| `new_seller_count` | integer | Sellers of new pieces. |
+| `used_seller_count` | integer | Sellers of used pieces. |
 
 ## BrickLink Search API
 
-BrickLink search API: search the BrickLink catalog of LEGO sets, parts and minifigures, with item numbers, names and prices.
+Search the BrickLink catalog for LEGO sets, parts and minifigures: item numbers, new and used price ranges, quantities.
 
 `GET | POST https://api.piloterr.com/v2/bricklink/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -186,9 +204,9 @@ BrickLink search API: search the BrickLink catalog of LEGO sets, parts and minif
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a BrickLink search URL. |
-| `item_type` | string | — | set, part, minifig, book, gear, instruction, or box. |
-| `page` | number | — | Page number, starting at 1. |
+| `query` | string | ✅ | Keyword or set number, or a BrickLink search URL that carries q. |
+| `item_type` | string | — | Keep one item type: set, part, minifig, book, gear, instruction or box. Empty includes every type. |
+| `page` | number | — | Page number, starting at 1. A page holds up to 25 items of each type. |
 | `return_page_source` | boolean | — | Return the fetched body instead of the parsed listing. |
 
 ### Python example
@@ -202,7 +220,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/bricklink/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "millennium falcon",
+        "query": "75192",
     },
     timeout=120,
 )
@@ -225,9 +243,15 @@ type BricklinkSearch = {
     item_no?: string;
     currency?: string;
     item_type?: string;
+    new_quantity?: number;
+    new_max_price?: number;
     new_min_price?: number;
     price_display?: string;
+    used_quantity?: number;
+    used_max_price?: number;
     used_min_price?: number;
+    new_seller_count?: number;
+    used_seller_count?: number;
   }[];
   pagination?: {
     next?: unknown;
@@ -239,7 +263,7 @@ type BricklinkSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "millennium falcon",
+  "query": "75192",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/bricklink/search?${params}`, {
@@ -260,7 +284,7 @@ POST https://api.piloterr.com/v2/bricklink/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "millennium falcon"}
+{"query": "75192"}
 ```
 </details>
 
@@ -275,14 +299,20 @@ Example response from the API reference, abridged — real values depend on the 
       "url": "https://www.bricklink.com/v2/catalog/catalogitem.page?S=75192-1",
       "name": "Millennium Falcon - UCS {2nd edition}",
       "image": "https://img.bricklink.com/ItemImage/SN/0/75192-1.png",
-      "price": 615.79,
+      "price": 625,
       "item_id": 157691,
       "item_no": "75192-1",
       "currency": "EUR",
       "item_type": "set",
-      "new_min_price": 615.79,
-      "price_display": "615,79 €",
-      "used_min_price": 332.52
+      "new_quantity": 1015,
+      "new_max_price": 4675.1,
+      "new_min_price": 625,
+      "price_display": "625,00 €",
+      "used_quantity": 34,
+      "used_max_price": 1028.52,
+      "used_min_price": 338.17,
+      "new_seller_count": 236,
+      "used_seller_count": 29
     }
   ],
   "pagination": {
@@ -290,7 +320,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 25,
     "total_pages": 1,
-    "total_results": 18
+    "total_results": 1
   }
 }
 ```
@@ -299,19 +329,25 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Catalog items: name, item_no, item_id, item_type, url, image, price, price_display, currency, lowest and highest new and used prices, quantities and seller coun |
 | `results[].url` | string |  |
 | `results[].name` | string |  |
 | `results[].image` | string |  |
-| `results[].price` | number |  |
+| `results[].price` | integer |  |
 | `results[].item_id` | integer |  |
 | `results[].item_no` | string |  |
 | `results[].currency` | string |  |
 | `results[].item_type` | string |  |
-| `results[].new_min_price` | number |  |
+| `results[].new_quantity` | integer |  |
+| `results[].new_max_price` | number |  |
+| `results[].new_min_price` | integer |  |
 | `results[].price_display` | string |  |
+| `results[].used_quantity` | integer |  |
+| `results[].used_max_price` | number |  |
 | `results[].used_min_price` | number |  |
-| `pagination` | object |  |
+| `results[].new_seller_count` | integer |  |
+| `results[].used_seller_count` | integer |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the BrickLink address of the next page or null. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -345,7 +381,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — BrickLink plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — BrickLink plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=bricklink-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -361,7 +397,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/bricklink/product` **100**, `/v2/bricklink/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/bricklink/product` **100**, `/v2/bricklink/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=bricklink-scraper) for plans.
 
 ### What data does the BrickLink API return?
 
@@ -408,20 +444,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=bricklink-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=bricklink-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bricklink-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bricklink-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>BrickLink is a trademark of its respective owner. This repository is not affiliated with or endorsed by BrickLink. Examples are released under the MIT license.</sub>

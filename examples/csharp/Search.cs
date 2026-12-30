@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("millennium falcon");
+    "query=" + Uri.EscapeDataString("75192");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/bricklink/search?" + query);
 var body = await response.Content.ReadAsStringAsync();
